@@ -109,45 +109,26 @@
 
   draw();
 
-  // 拖动光源（上下左右）
+  // 拖动光源（鼠标和触摸）
   let dragging = false;
-  function getPos(e) {
-    const rect = cv.canvas.getBoundingClientRect();
-    const sx = W / rect.width, sy = H / rect.height;
-    return { x: (e.clientX - rect.left) * sx, y: (e.clientY - rect.top) * sy };
-  }
-  cv.canvas.addEventListener('mousedown', function (e) {
-    const p = getPos(e);
-    if (Math.hypot(p.x - lx, p.y - ly) < 60) dragging = true;
-  });
-  cv.canvas.addEventListener('mousemove', function (e) {
-    if (dragging) {
-      const p = getPos(e);
-      lx = Math.max(20, Math.min(obj.x - 60, p.x));
-      ly = Math.max(20, Math.min(H - 20, p.y));
-      draw();
+  cv.canvas.style.touchAction = 'none';
+  cv.canvas.addEventListener('pointerdown', function (e) {
+    const p = canvasPoint(cv.canvas, e);
+    if (Math.hypot(p.x - lx, p.y - ly) < 80) {
+      dragging = true;
+      cv.canvas.setPointerCapture(e.pointerId);
     }
   });
-  window.addEventListener('mouseup', function () { dragging = false; });
-
-  // 触摸支持
-  cv.canvas.addEventListener('touchstart', function (e) {
-    e.preventDefault();
-    const t = e.touches[0];
-    const p = getPos(t);
-    if (Math.hypot(p.x - lx, p.y - ly) < 80) dragging = true;
+  cv.canvas.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    const p = canvasPoint(cv.canvas, e);
+    lx = Math.max(20, Math.min(obj.x - 60, p.x));
+    ly = Math.max(20, Math.min(H - 20, p.y));
+    draw();
   });
-  cv.canvas.addEventListener('touchmove', function (e) {
-    e.preventDefault();
-    if (dragging) {
-      const t = e.touches[0];
-      const p = getPos(t);
-      lx = Math.max(20, Math.min(obj.x - 60, p.x));
-      ly = Math.max(20, Math.min(H - 20, p.y));
-      draw();
-    }
-  });
-  cv.canvas.addEventListener('touchend', function () { dragging = false; });
+  function endDrag() { dragging = false; }
+  cv.canvas.addEventListener('pointerup', endDrag);
+  cv.canvas.addEventListener('pointercancel', endDrag);
 
   const hint = document.createElement('p');
   hint.style.cssText = 'font-size:13px;color:var(--text-faint);margin-top:14px;text-align:center;';

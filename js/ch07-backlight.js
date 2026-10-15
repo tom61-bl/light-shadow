@@ -129,7 +129,6 @@
       ctx.bezierCurveTo(px + 10, py - 178, px + 28, py - 170, px + 24, py - 140);
       ctx.stroke();
     }
-    }
 
     // 状态
     ctx.fillStyle = '#f5d78e';

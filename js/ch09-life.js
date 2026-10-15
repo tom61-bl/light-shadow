@@ -97,9 +97,18 @@
     '注意过阴天和晴天光线的不同'
   ];
 
-  const done = new Set();
+  const STORAGE_KEY = 'light-shadow-checklist-v1';
+  let stored = [];
+  try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (err) { stored = []; }
+  const done = new Set(Array.isArray(stored) ? stored : []);
   const progress = document.createElement('div');
   progress.style.cssText = 'text-align:center;color:var(--gold);margin:14px 0;font-size:14px;';
+  progress.textContent = '已完成 ' + done.size + ' / ' + checklist.length;
+
+  function persist() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(done)));
+    progress.textContent = '已完成 ' + done.size + ' / ' + checklist.length;
+  }
 
   checklist.forEach(function (text, i) {
     const item = document.createElement('label');
@@ -110,15 +119,24 @@
     const span = document.createElement('span');
     span.style.fontSize = '14px';
     span.textContent = text;
+    if (done.has(i)) {
+      cb.checked = true;
+      span.style.color = 'var(--text-faint)';
+      span.style.textDecoration = 'line-through';
+    }
     cb.onchange = function () {
       if (cb.checked) { done.add(i); span.style.color = 'var(--text-faint)'; span.style.textDecoration = 'line-through'; }
       else { done.delete(i); span.style.color = ''; span.style.textDecoration = ''; }
-      progress.textContent = '已完成 ' + done.size + ' / ' + checklist.length;
+      persist();
     };
     item.appendChild(cb); item.appendChild(span);
     listWrap.appendChild(item);
   });
+  const credit = document.createElement('p');
+  credit.style.cssText = 'font-size:12px;color:var(--text-faint);margin-top:16px;line-height:1.7;';
+  credit.textContent = '上面五张生活图是教学示意。文件里没有拍摄者和图库记录，再对外发布前请换成能写清出处的照片。';
   listWrap.appendChild(progress);
+  listWrap.appendChild(credit);
   root.appendChild(listWrap);
 
   // 结尾

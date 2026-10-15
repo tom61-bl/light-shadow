@@ -12,7 +12,7 @@
 
   const title = document.createElement('div');
   title.className = 'stage-title';
-  title.textContent = '人像布光 · 调整光源角度与高度';
+    title.textContent = '人像布光 · 拖动画面，或调整光源角度与高度';
   host.appendChild(title);
 
   const W = 720, H = 460;
@@ -295,18 +295,27 @@
 
   draw();
 
-  host.appendChild(makeSlider({
+  const hSlider = makeSlider({
     min: 0, max: 90, value: hAng,
     label: '光源水平角度（正面→侧面）',
     display: function (v) { return v + '°'; },
     onInput: function (v) { hAng = v; draw(); }
-  }));
-  host.appendChild(makeSlider({
+  });
+  const vSlider = makeSlider({
     min: 0, max: 60, value: vAng,
     label: '光源高度（平视→偏高）',
     display: function (v) { return v + '°'; },
     onInput: function (v) { vAng = v; draw(); }
-  }));
+  });
+  host.appendChild(hSlider);
+  host.appendChild(vSlider);
+
+  bindCanvasDrag(cv.canvas, function (p) {
+    const nextH = Math.round(Math.max(0, Math.min(90, ((p.x - 40) / (W - 80)) * 90)));
+    const nextV = Math.round(Math.max(0, Math.min(60, (1 - p.y / H) * 60)));
+    hSlider.setValue(nextH);
+    vSlider.setValue(nextV);
+  });
 
   const patterns = document.createElement('div');
   patterns.className = 'grid grid-2';

@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>光影之间 · Light & Shadow — 互动光影美学科普</title>
-  <meta name="description" content="一本在暗房里翻阅的互动光影杂志：明暗法、伦勃朗光、三点布光、黄金时刻、逆光剪影，以及光影在生活中的应用。">
+  <title>光影志 · 光影之间 — 互动光影美学科普</title>
+  <meta name="description" content="光影志：一本在暗房里翻阅的互动光影杂志。从明暗法、伦勃朗光到三点布光，看懂光，再把它用回拍照和生活。">
+  <meta property="og:title" content="光影志 · 光影之间">
+  <meta property="og:description" content="没有光，就没有色，也没有形。移动你的光，在黑暗里看见。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23f5d78e'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <!-- 导航 -->
 <nav>
-  <a class="brand" href="#cover">光影之间</a>
-  <div class="nav-links">
+  <a class="brand" href="#cover">光影志</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">章节</button>
+  <div class="nav-links" id="navLinks">
     <a href="#what">光是什么</a>
     <a href="#chiaroscuro">明暗法</a>
     <a href="#tenebrism">暗色调</a>
@@ -30,9 +36,9 @@
   <div class="cover-light" id="coverLight"></div>
   <div class="cover-cursor" id="coverCursor"></div>
   <div class="cover-content">
-    <div class="cover-eyebrow">VOL.01 · 2026</div>
-    <h1 data-text="光影之间">光影之间</h1>
-    <div class="cover-en">Light &amp; Shadow</div>
+    <div class="cover-eyebrow">光影志 · VOL.01 · 2026</div>
+    <h1 data-text="光影志">光影志</h1>
+    <div class="cover-en">光影之间 · Light &amp; Shadow</div>
     <p class="cover-tagline">
       没有光，就没有色，也没有形。<br>
       移动你的光，在黑暗里看见。
@@ -160,16 +166,15 @@
 
 <!-- 页脚 -->
 <footer>
-  <p>光影之间 · Light &amp; Shadow — 互动光影美学科普杂志</p>
-  <p style="margin-top:8px;">Educational Purpose · Made with light</p>
+  <p>光影志 · 光影之间 — 互动光影美学科普杂志</p>
+  <p style="margin-top:8px;">同一套杂志 · <a href="https://tom61-bl.github.io/color-atlas/">色彩志</a> · <a href="https://tom61-bl.github.io/font-magazine-v1/">字体志</a></p>
   <p style="margin-top:12px;">
-    <a href="https://github.com/tom61-bl/light-shadow" target="_blank">GitHub</a> ·
-    <a href="https://tom61-bl.github.io/" target="_blank">返回作品集</a>
+    <a href="https://github.com/tom61-bl/light-shadow" target="_blank" rel="noreferrer">GitHub</a>
   </p>
 </footer>
 
-<!-- Three.js（核心布光章节用） -->
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<!-- Three.js r160，随仓库提供，不依赖 CDN -->
+<script src="vendor/three.min.js"></script>
 
 <!-- 章节脚本 -->
 <script src="js/main.js"></script>

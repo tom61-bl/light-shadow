@@ -59,6 +59,18 @@ nav .nav-links a {
   letter-spacing: 1px; transition: color .3s;
 }
 nav .nav-links a:hover { color: var(--light-warm); }
+.nav-toggle {
+  display: none;
+  background: transparent;
+  color: var(--light-warm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
 
 /* ---------- 章节通用 ---------- */
 section {
@@ -249,7 +261,28 @@ footer a { color: var(--gold); text-decoration: none; }
 /* ---------- 响应式 ---------- */
 @media (max-width: 768px) {
   nav { padding: 14px 20px; }
-  nav .nav-links { display: none; }
+  .nav-toggle { display: inline-flex; }
+  nav .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 14px;
+    padding: 8px 20px 20px;
+    background: rgba(10, 9, 8, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .nav-links.is-open { display: flex; }
   section { padding: 100px 20px 60px; }
-  #cover { cursor: default; }
+  #cover { cursor: default; touch-action: pan-y; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  #cover .cover-cursor::before,
+  #cover .cover-cursor::after,
+  .cover-scroll { animation: none; }
 }

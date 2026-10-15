@@ -2,47 +2,65 @@
    光影志 · main.js — 封面鼠标光源 + 通用滚动逻辑
    ============================================================ */
 
-// ===== 封面：鼠标即光源 =====
+// ===== 封面：指针即光源，没有操作时也照在标题上 =====
 (function () {
   const cover = document.getElementById('cover');
   const light = document.getElementById('coverLight');
   const cursor = document.getElementById('coverCursor');
   const h1 = cover.querySelector('h1');
 
-  function move(e) {
-    const x = e.clientX;
-    const y = e.clientY;
+  function place(x, y) {
     light.style.left = x + 'px';
     light.style.top = y + 'px';
     cursor.style.left = x + 'px';
     cursor.style.top = y + 'px';
     light.style.opacity = '1';
     cursor.style.opacity = '1';
-    // 标题遮罩跟随烛火
     const rect = h1.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     h1.style.setProperty('--mx', ((x - rect.left) / rect.width * 100) + '%');
     h1.style.setProperty('--my', ((y - rect.top) / rect.height * 100) + '%');
   }
 
-  // 初始放在屏幕中央
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
-  light.style.left = cx + 'px';
-  light.style.top = cy + 'px';
-  cursor.style.left = cx + 'px';
-  cursor.style.top = cy + 'px';
+  function lightTitle() {
+    const rect = h1.getBoundingClientRect();
+    place(rect.left + rect.width / 2, rect.top + rect.height * 0.45);
+  }
 
-  cover.addEventListener('mousemove', move);
-  document.addEventListener('mousemove', function (e) {
-    // 判断鼠标是否在封面区域内
+  lightTitle();
+  window.addEventListener('resize', lightTitle);
+
+  function follow(e) {
     const coverRect = cover.getBoundingClientRect();
     if (e.clientY >= coverRect.top && e.clientY <= coverRect.bottom) {
-      light.style.opacity = '1';
-      cursor.style.opacity = '1';
+      place(e.clientX, e.clientY);
     } else {
       light.style.opacity = '0';
       cursor.style.opacity = '0';
     }
+  }
+
+  cover.addEventListener('pointerdown', follow);
+  cover.addEventListener('pointermove', follow);
+})();
+
+// ===== 手机章节菜单 =====
+(function () {
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  if (!toggle || !links) return;
+
+  function setOpen(open) {
+    links.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '关闭' : '章节';
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(!links.classList.contains('is-open'));
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
   });
 })();
 
@@ -97,6 +115,26 @@ window.makeSlider = function (config) {
   wrap.input = input;
 
   return wrap;
+};
+
+// ===== 通用工具：把指针换算成画布像素，鼠标和触摸共用 =====
+window.canvasPoint = function (canvas, event) {
+  const rect = canvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * (canvas.width / rect.width);
+  const y = (event.clientY - rect.top) * (canvas.height / rect.height);
+  return { x: x, y: y };
+};
+
+window.bindCanvasDrag = function (canvas, onDrag) {
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener('pointerdown', function (event) {
+    canvas.setPointerCapture(event.pointerId);
+    onDrag(window.canvasPoint(canvas, event), event);
+  });
+  canvas.addEventListener('pointermove', function (event) {
+    if (!canvas.hasPointerCapture(event.pointerId)) return;
+    onDrag(window.canvasPoint(canvas, event), event);
+  });
 };
 
 // ===== 通用工具：创建画布 =====

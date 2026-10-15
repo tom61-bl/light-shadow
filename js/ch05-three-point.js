@@ -17,7 +17,7 @@
 
   // 容器
   const mount = document.createElement('div');
-  mount.style.cssText = 'width:100%;height:440px;border-radius:8px;overflow:hidden;background:#0a0a0a;';
+  mount.style.cssText = 'width:100%;height:440px;border-radius:8px;overflow:hidden;background:#0a0a0a;touch-action:none;';
   host.appendChild(mount);
 
   if (typeof THREE === 'undefined') {
@@ -141,17 +141,23 @@
   }
   animate();
 
-  // 轻微拖动旋转视角
+  // 拖动旋转视角（鼠标和触摸）
   let rot = null;
-  mount.addEventListener('mousedown', function (e) { rot = e.clientX; });
-  window.addEventListener('mouseup', function () { rot = null; });
-  mount.addEventListener('mousemove', function (e) {
-    if (rot !== null) {
-      const dx = e.clientX - rot; rot = e.clientX;
-      camera.position.x = Math.max(-5, Math.min(5, camera.position.x - dx * 0.02));
-      camera.lookAt(0, 1.4, 0);
-    }
+  mount.addEventListener('pointerdown', function (e) {
+    if (e.target !== renderer.domElement && e.target !== mount) return;
+    rot = e.clientX;
+    mount.setPointerCapture(e.pointerId);
   });
+  mount.addEventListener('pointermove', function (e) {
+    if (rot === null || !mount.hasPointerCapture(e.pointerId)) return;
+    const dx = e.clientX - rot;
+    rot = e.clientX;
+    camera.position.x = Math.max(-5, Math.min(5, camera.position.x - dx * 0.02));
+    camera.lookAt(0, 1.4, 0);
+  });
+  function endRotate() { rot = null; }
+  mount.addEventListener('pointerup', endRotate);
+  mount.addEventListener('pointercancel', endRotate);
 
   // ===== 控制面板 =====
   const panel = document.createElement('div');
@@ -224,6 +230,6 @@
 
   const hint = document.createElement('p');
   hint.style.cssText = 'font-size:13px;color:var(--text-faint);margin-top:14px;text-align:center;';
-  hint.textContent = '建议依次点「只开主光 → 加辅光 → 完整三点布光」，看暗部如何被一点点“打开”。';
+  hint.textContent = '建议依次点「只开主光 → 加辅光 → 完整三点布光」，看暗部如何被一点点“打开”。在画面上横向拖动，可以转动视角。';
   host.appendChild(hint);
 })();

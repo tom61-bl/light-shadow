@@ -158,14 +158,11 @@
 
   draw();
 
-  let dragging = false;
-  function getPos(e) {
-    const rect = cv.canvas.getBoundingClientRect();
-    return { x: (e.clientX - rect.left) * (W / rect.width), y: (e.clientY - rect.top) * (H / rect.height) };
-  }
-  cv.canvas.addEventListener('mousedown', function (e) { dragging = true; const p = getPos(e); spotX = p.x; spotY = p.y; draw(); });
-  cv.canvas.addEventListener('mousemove', function (e) { if (dragging) { const p = getPos(e); spotX = p.x; spotY = p.y; draw(); } });
-  window.addEventListener('mouseup', function () { dragging = false; });
+  bindCanvasDrag(cv.canvas, function (p) {
+    spotX = Math.max(30, Math.min(W - 30, p.x));
+    spotY = Math.max(30, Math.min(H - 30, p.y));
+    draw();
+  });
 
   host.appendChild(makeSlider({
     min: 60, max: 300, value: spotR,

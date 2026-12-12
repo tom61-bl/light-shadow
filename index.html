@@ -3,189 +3,198 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>光影志 · 光影之间 — 互动光影美学科普</title>
-  <meta name="description" content="光影志：一本在暗房里翻阅的互动光影杂志。从明暗法、伦勃朗光到三点布光，看懂光，再把它用回拍照和生活。">
-  <meta property="og:title" content="光影志 · 光影之间">
-  <meta property="og:description" content="没有光，就没有色，也没有形。移动你的光，在黑暗里看见。">
+  <title>光影志 · Visual Atlas 03 互动暗房美学志</title>
+  <meta name="description" content="光影志：一本在暗房里翻阅的互动光影杂志。从本影半影物理衰减、明暗五调、一盏台灯拯救烂自拍到三点布光，把光学直觉装进手机镜头与日常。">
+  <meta property="og:title" content="光影志 · Visual Atlas 03">
+  <meta property="og:description" content="你从来没见过物体本身，你见过的全是它弹回来的光。移动你的光，在暗房里亲手捏出体积。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23f5d78e'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070606'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%23f2cf88'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- 导航 -->
-<nav>
-  <a class="brand" href="#cover">光影志</a>
-  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">章节</button>
+<!-- 统一跨刊顶部栏：Visual Atlas 五部曲 -->
+<div class="series-bar" role="navigation" aria-label="Visual Atlas 系列切换">
+  <a class="series-hub" href="https://github.com/tom61-bl/visual-atlas">Visual Atlas</a>
+  <div class="series-issues">
+    <a href="https://tom61-bl.github.io/visual-atlas/">00 宣言</a>
+    <span class="series-dot" aria-hidden="true">·</span>
+    <a href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+    <span class="series-dot" aria-hidden="true">·</span>
+    <a href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+    <span class="series-dot" aria-hidden="true">·</span>
+    <a href="https://tom61-bl.github.io/light-shadow/" class="is-active" aria-current="page">03 光</a>
+    <span class="series-dot" aria-hidden="true">·</span>
+    <a href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+  </div>
+</div>
+
+<!-- 刊内章节导航 -->
+<nav class="site-nav" aria-label="章节导航">
+  <a class="brand" href="#cover">光影志 <span class="brand-issue">ISSUE 03</span></a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">目录</button>
   <div class="nav-links" id="navLinks">
-    <a href="#what">光是什么</a>
-    <a href="#chiaroscuro">明暗法</a>
-    <a href="#tenebrism">暗色调</a>
-    <a href="#rembrandt">伦勃朗光</a>
-    <a href="#three-point">三点布光</a>
-    <a href="#day">一天的光</a>
-    <a href="#backlight">逆光剪影</a>
-    <a href="#key">高低调</a>
-    <a href="#life">生活应用</a>
+    <a href="#umbra">01 影的几何</a>
+    <a href="#volume">02 平面造体</a>
+    <a href="#selfie-lab">03 自拍急救</a>
+    <a href="#three-point">04 三点雕塑</a>
+    <a href="#natural-light">05 追太阳</a>
+    <a href="#daily-eye">06 日常捕光</a>
   </div>
 </nav>
 
-<!-- ============ 封面 · 暗房 ============ -->
+<!-- ============ 封面 · 银盐暗房 ============ -->
 <section id="cover">
-  <div class="cover-light" id="coverLight"></div>
-  <div class="cover-cursor" id="coverCursor"></div>
+  <div class="cover-grain" aria-hidden="true"></div>
+  <div class="cover-light" id="coverLight" aria-hidden="true"></div>
+  <div class="cover-cursor" id="coverCursor" aria-hidden="true"></div>
   <div class="cover-content">
-    <div class="cover-eyebrow">光影志 · VOL.01 · 2026</div>
+    <div class="cover-eyebrow">VISUAL ATLAS · ISSUE 03 · DARKROOM EDITION</div>
     <h1 data-text="光影志">光影志</h1>
-    <div class="cover-en">光影之间 · Light &amp; Shadow</div>
+    <div class="cover-en">Light &amp; Shadow · Between Photon and Retina</div>
     <p class="cover-tagline">
-      没有光，就没有色，也没有形。<br>
-      移动你的光，在黑暗里看见。
+      你从来没见过物体本身，你见过的全是它弹回来的光。<br>
+      拨动这束暗房烛火，看平面如何长出骨骼与呼吸。
     </p>
-  </div>
-  <div class="cover-scroll">向下滚动 ↓</div>
-</section>
-
-<!-- ============ 01 光是什么 ============ -->
-<section id="what">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 01</div>
-      <h2 class="section-title">光是什么</h2>
-      <div class="section-subtitle">What is Light</div>
-      <p class="section-desc" id="what-desc"></p>
+    <div class="cover-actions">
+      <a class="cover-cta cover-cta-primary" href="#selfie-lab">直达台灯自拍急救室</a>
+      <a class="cover-cta cover-cta-ghost" href="#umbra">从第一章暗房开始</a>
     </div>
-    <div class="stage reveal" id="what-stage"></div>
   </div>
+  <div class="cover-scroll">向下显影 ↓</div>
 </section>
 
-<!-- ============ 02 明暗法 ============ -->
-<section id="chiaroscuro" class="section-alt">
+<!-- ============ 01 影子的几何学：本影、半影与平方反比 ============ -->
+<section id="umbra" class="chapter">
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 02</div>
-      <h2 class="section-title">明暗法</h2>
-      <div class="section-subtitle">Chiaroscuro</div>
-      <p class="section-desc" id="chiaroscuro-desc"></p>
+    <div class="editorial-split reveal">
+      <div>
+        <div class="chapter-kicker">CHAPTER 01 · OPTICAL GEOMETRY</div>
+        <h2 class="section-title">硬影如刀，柔影如奶油</h2>
+        <div class="section-subtitle">Umbra, Penumbra &amp; Inverse-Square Falloff</div>
+      </div>
+      <div class="editorial-pullquote">
+        抽掉影子，一栋摩天大楼在视网膜上只剩一张扁纸。决定影子软硬的唯一变量，是发光面积相对于物体的大小。
+      </div>
     </div>
-    <div class="stage reveal" id="chiaroscuro-stage"></div>
+    <p class="section-desc reveal" id="what-desc"></p>
+    <div class="stage reveal" id="what-stage" style="margin-top:28px;"></div>
   </div>
 </section>
 
-<!-- ============ 03 暗色调主义 ============ -->
-<section id="tenebrism">
+<!-- ============ 02 平面造体积：明暗五调与卡拉瓦乔暗箱 ============ -->
+<section id="volume" class="chapter chapter-alt">
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 03</div>
-      <h2 class="section-title">暗色调主义</h2>
-      <div class="section-subtitle">Tenebrism</div>
-      <p class="section-desc" id="tenebrism-desc"></p>
+    <div class="monograph-header reveal">
+      <div class="chapter-kicker">CHAPTER 02 · CHIAROSCURO &amp; TENEBRISM</div>
+      <h2 class="section-title">欺骗大脑四百年的体积术</h2>
+      <div class="section-subtitle">Five Tones of Volume &amp; Caravaggio Spotlight</div>
+      <p class="section-desc" id="volume-desc"></p>
     </div>
-    <div class="stage reveal" id="tenebrism-stage"></div>
+    <div class="stage reveal" id="volume-stage"></div>
   </div>
 </section>
 
-<!-- ============ 04 伦勃朗光 ============ -->
-<section id="rembrandt" class="section-alt">
+<!-- ============ 03 一盏台灯拯救烂自拍：人像救星实验室 ============ -->
+<section id="selfie-lab" class="chapter chapter-climax">
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 04</div>
-      <h2 class="section-title">伦勃朗光</h2>
-      <div class="section-subtitle">Rembrandt Lighting</div>
-      <p class="section-desc" id="rembrandt-desc"></p>
+    <div class="climax-banner reveal">
+      <div style="max-width:720px;">
+        <div class="climax-pill">VIRAL STUDIO · 零器材人像布光实验室</div>
+        <div class="chapter-kicker">CHAPTER 03 · 1-LAMP SELFIE RESCUE LAB</div>
+        <h2 class="section-title">一盏台灯拯救烂自拍</h2>
+        <div class="section-subtitle">From Flat ID Flash &amp; Horror Under-Light to 45° Cinema Portrait</div>
+        <p class="section-desc" id="selfie-desc"></p>
+      </div>
     </div>
-    <div class="stage reveal" id="rembrandt-stage"></div>
+    <div class="reveal" id="selfie-stage"></div>
   </div>
 </section>
 
-<!-- ============ 05 三点布光 ============ -->
-<section id="three-point">
+<!-- ============ 04 空间雕塑师：三点布光三维暗房 ============ -->
+<section id="three-point" class="chapter">
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 05</div>
-      <h2 class="section-title">三点布光</h2>
-      <div class="section-subtitle">Three-Point Lighting</div>
+    <div class="editorial-split reveal">
+      <div>
+        <div class="chapter-kicker">CHAPTER 04 · THREE-POINT SCULPTING</div>
+        <h2 class="section-title">主光立骨，辅光透气，轮廓抠像</h2>
+        <div class="section-subtitle">Key, Fill &amp; Rim in Real-Time 3D</div>
+      </div>
       <p class="section-desc" id="three-point-desc"></p>
     </div>
     <div class="stage reveal" id="three-point-stage"></div>
   </div>
 </section>
 
-<!-- ============ 06 一天的光 ============ -->
-<section id="day" class="section-alt">
+<!-- ============ 05 追太阳的人：朝夕色温、逆光与影调 ============ -->
+<section id="natural-light" class="chapter chapter-alt">
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 06</div>
-      <h2 class="section-title">一天的光</h2>
-      <div class="section-subtitle">Light Through the Day</div>
-      <p class="section-desc" id="day-desc"></p>
+    <div class="monograph-header reveal">
+      <div class="chapter-kicker">CHAPTER 05 · SOLAR ARC, BACKLIGHT &amp; TONAL KEY</div>
+      <h2 class="section-title">自然光没有开关，只有时机与测光</h2>
+      <div class="section-subtitle">Golden Hour Kelvin, Spot-Metering &amp; Luminance Histogram</div>
+      <p class="section-desc" id="natural-desc"></p>
     </div>
-    <div class="stage reveal" id="day-stage"></div>
+    <div class="reveal" id="natural-stage"></div>
   </div>
 </section>
 
-<!-- ============ 07 逆光与剪影 ============ -->
-<section id="backlight">
+<!-- ============ 06 把暗房带回日常：五幕生活光影与打卡志 ============ -->
+<section id="daily-eye" class="chapter">
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 07</div>
-      <h2 class="section-title">逆光与剪影</h2>
-      <div class="section-subtitle">Backlight &amp; Silhouette</div>
-      <p class="section-desc" id="backlight-desc"></p>
+    <div class="monograph-header reveal">
+      <div class="chapter-kicker">CHAPTER 06 · FIELD GUIDE IN DAILY LIFE</div>
+      <h2 class="section-title">关掉客厅吸顶灯，世界立刻多出三层景深</h2>
+      <div class="section-subtitle">Five Everyday Lighting Scenes &amp; Light Hunter Checklist</div>
+      <p class="section-desc" id="daily-desc"></p>
     </div>
-    <div class="stage reveal" id="backlight-stage"></div>
+    <div class="reveal" id="daily-content"></div>
   </div>
 </section>
 
-<!-- ============ 08 高调与低调 ============ -->
-<section id="key" class="section-alt">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 08</div>
-      <h2 class="section-title">高调与低调</h2>
-      <div class="section-subtitle">High Key &amp; Low Key</div>
-      <p class="section-desc" id="key-desc"></p>
+<!-- 截图分享卡模态框 -->
+<div class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+  <div class="share-dialog">
+    <div class="share-dialog-head">
+      <h3 id="shareModalTitle">一盏台灯自拍急救卡</h3>
+      <button type="button" class="btn" id="closeShareModal">收起</button>
     </div>
-    <div class="stage reveal" id="key-stage"></div>
-  </div>
-</section>
-
-<!-- ============ 09 生活中的光影 ============ -->
-<section id="life">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 09</div>
-      <h2 class="section-title">生活中的光影</h2>
-      <div class="section-subtitle">Light in Life</div>
-      <p class="section-desc" id="life-desc"></p>
+    <canvas id="shareCardCanvas" width="900" height="1120"></canvas>
+    <div class="share-dialog-actions">
+      <button type="button" class="btn" id="copyShareTip">复制布光口诀</button>
+      <button type="button" class="btn active" id="downloadShareCard">保存高清分享卡 PNG</button>
     </div>
-    <div id="life-content"></div>
   </div>
-</section>
+</div>
 
-<!-- 页脚 -->
-<footer>
-  <p>光影志 · 光影之间 — 互动光影美学科普杂志</p>
-  <p style="margin-top:8px;">同一套杂志 · <a href="https://tom61-bl.github.io/color-atlas/">色彩志</a> · <a href="https://tom61-bl.github.io/font-magazine-v1/">字体志</a></p>
-  <p style="margin-top:12px;">
-    <a href="https://github.com/tom61-bl/light-shadow" target="_blank" rel="noreferrer">GitHub</a>
+<!-- 页脚 · 五部曲书脊 -->
+<footer class="site-footer">
+  <p style="color:var(--text-dim);font-family:var(--serif);font-size:15px;">光影志 · Visual Atlas Issue 03</p>
+  <div class="footer-series">
+    <a href="https://tom61-bl.github.io/visual-atlas/">00 宣言总馆</a>
+    <a href="https://tom61-bl.github.io/font-magazine-v1/">01 字体志</a>
+    <a href="https://tom61-bl.github.io/color-atlas/">02 色彩志</a>
+    <a href="https://tom61-bl.github.io/light-shadow/">03 光影志</a>
+    <a href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌美学解剖</a>
+  </div>
+  <p>
+    <a href="https://github.com/tom61-bl/light-shadow" target="_blank" rel="noreferrer" style="color:var(--gold);text-decoration:none;">GitHub 开源仓库</a>
+    · 代码 MIT 许可 · 图文内容 CC BY-SA 4.0
   </p>
 </footer>
 
-<!-- Three.js r160，随仓库提供，不依赖 CDN -->
+<!-- Three.js r160，随仓库本地提供 -->
 <script src="vendor/three.min.js"></script>
 
-<!-- 章节脚本 -->
+<!-- 光学内核与六章交互脚本 -->
+<script src="js/physics.js"></script>
 <script src="js/main.js"></script>
 <script src="js/ch01-what.js"></script>
-<script src="js/ch02-chiaroscuro.js"></script>
-<script src="js/ch03-tenebrism.js"></script>
-<script src="js/ch04-rembrandt.js"></script>
-<script src="js/ch05-three-point.js"></script>
-<script src="js/ch06-day.js"></script>
-<script src="js/ch07-backlight.js"></script>
-<script src="js/ch08-key.js"></script>
-<script src="js/ch09-life.js"></script>
+<script src="js/ch02-volume.js"></script>
+<script src="js/ch03-selfie.js"></script>
+<script src="js/ch04-three-point.js"></script>
+<script src="js/ch05-natural.js"></script>
+<script src="js/ch06-daily.js"></script>
 </body>
 </html>

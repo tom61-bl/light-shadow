@@ -1,5 +1,5 @@
 /* ============================================================
-   Ch06 · 把暗房带回日常 — 五幕生活光影 + 捕光手观察打卡志
+   Ch06 · 把暗房带回日常 — 拍立得印样现场 + 行动档案馆 Zine Action Archive
    ============================================================ */
 (function () {
   var descEl = document.getElementById('daily-desc');
@@ -8,13 +8,13 @@
 
   descEl.innerHTML =
     '合上网页才是真正的开始。同一套光学规律，每天就在客厅顶灯、白纱窗帘、丝绸衣褶和街头路灯里反复重演。' +
-    '关掉平铺直叙的大顶灯，挑五个最常见的日常现场，今晚就能上手改光。';
+    '关掉平铺直叙的大顶灯，翻开这五张印样，再在右侧的行动档案馆逐项打卡留档。';
 
   var layout = document.createElement('div');
   layout.className = 'daily-layout';
   root.appendChild(layout);
 
-  // ===== 左栏：五幕日常光影现场 =====
+  // ===== 左栏：五幕日常光影拍立得印样 =====
   var leftCol = document.createElement('div');
   leftCol.className = 'stage';
 
@@ -27,10 +27,11 @@
   leftCol.appendChild(panel);
   layout.appendChild(leftCol);
 
-  var imgStyle = 'width:100%;height:240px;object-fit:cover;border-radius:10px;margin-bottom:16px;display:block;border:1px solid var(--border);';
   var scenes = [
     {
       name: '客厅分层光',
+      code: 'PLATE 06-A · 2700K',
+      hand: '关掉吸顶主灯，景深立刻回来',
       img: 'images/life-home.jpg',
       alt: '家居分层暖光',
       title: '关掉吸顶主灯，房间立刻长出景深',
@@ -42,6 +43,8 @@
     },
     {
       name: '面料与穿搭',
+      code: 'PLATE 06-B · SPECULAR',
+      hand: '丝绸收高光，棉麻吃漫射',
       img: 'images/life-fashion.jpg',
       alt: '面料反光与明暗层次',
       title: '面料质感全看高光扩散有多宽',
@@ -52,6 +55,8 @@
     },
     {
       name: '手机人像急救',
+      code: 'PLATE 06-C · 45° WINDOW',
+      hand: '一层白纱帘胜过三盏补光灯',
       img: 'images/life-photo.jpg',
       alt: '窗边侧逆光人像',
       title: '找一扇侧窗，手机直接拍出单反质感',
@@ -62,6 +67,8 @@
     },
     {
       name: '银幕读光术',
+      code: 'PLATE 06-D · LOW KEY',
+      hand: '盯住主角发梢那条冷白亮边',
       img: 'images/life-cinema.jpg',
       alt: '电影低调强反差光影',
       title: '看电影先盯主角头发边缘那道亮线',
@@ -72,6 +79,8 @@
     },
     {
       name: '城市蓝调捕光',
+      code: 'PLATE 06-E · 7400K BLUE',
+      hand: '日落后二十分钟冷暖对撞',
       img: 'images/life-city.jpg',
       alt: '蓝调时刻城市冷暖对撞',
       title: '日落后二十分钟，整座城市自动调色',
@@ -85,9 +94,15 @@
   function renderScene(index) {
     var s = scenes[index];
     panel.innerHTML =
-      '<img src="' + s.img + '" alt="' + s.alt + '" style="' + imgStyle + '">' +
-      '<h3 style="font-family:var(--serif);font-size:21px;color:var(--tungsten);margin-bottom:10px;">' + s.title + '</h3>' +
-      '<div style="font-size:14.5px;color:var(--text-dim);line-height:1.82;">' + s.body + '</div>' +
+      '<figure class="specimen-polaroid">' +
+        '<img src="' + s.img + '" alt="' + s.alt + '">' +
+        '<figcaption class="specimen-caption">' +
+          '<span class="specimen-caption-hand">' + s.hand + '</span>' +
+          '<span class="specimen-caption-mono">' + s.code + '</span>' +
+        '</figcaption>' +
+      '</figure>' +
+      '<h3 style="font-family:var(--serif);font-size:22px;color:var(--tungsten);margin-bottom:10px;">' + s.title + '</h3>' +
+      '<div style="font-size:14.5px;color:var(--text-dim);line-height:1.78;">' + s.body + '</div>' +
       '<div style="margin-top:14px;">' +
         s.tags.map(function (tg) { return '<span class="tag">' + tg + '</span>'; }).join('') +
       '</div>';
@@ -107,14 +122,19 @@
   });
   renderScene(0);
 
-  // ===== 右栏：捕光手观察打卡志 =====
+  // ===== 右栏：行动档案馆 Zine Action Archive =====
   var rightCol = document.createElement('div');
-  rightCol.className = 'stage';
+  rightCol.className = 'archive-folio';
 
-  var listTitle = document.createElement('div');
-  listTitle.className = 'stage-title';
-  listTitle.textContent = '捕光手实地打卡志 · 本地自动存档';
-  rightCol.appendChild(listTitle);
+  var head = document.createElement('div');
+  head.className = 'archive-folio-head';
+  head.innerHTML =
+    '<div>' +
+      '<div class="archive-code">ARCHIVE NO. 03 · ACTION LOG</div>' +
+      '<h3 style="font-family:var(--serif);font-size:22px;color:var(--ink);margin-top:2px;">行动档案馆 · 捕光手清单</h3>' +
+    '</div>' +
+    '<span class="archive-code">LOCALSTORAGE</span>';
+  rightCol.appendChild(head);
 
   var checklist = [
     '把台灯移到侧前方 45°，拍出一张带眼神光的自拍',
@@ -136,7 +156,7 @@
   var done = new Set(Array.isArray(stored) ? stored : []);
 
   var progressText = document.createElement('div');
-  progressText.style.cssText = 'margin-top:12px;font-size:13px;color:var(--light-warm);display:flex;justify-content:space-between;';
+  progressText.style.cssText = 'margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;';
   rightCol.appendChild(progressText);
 
   var track = document.createElement('div');
@@ -149,7 +169,7 @@
   function updateProgress() {
     var count = done.size;
     var pct = Math.round((count / checklist.length) * 100);
-    progressText.innerHTML = '<span>已完成 ' + count + ' / ' + checklist.length + ' 项实地观察</span><span>' + pct + '%</span>';
+    progressText.innerHTML = '<span>ARCHIVED ' + count + ' / ' + checklist.length + '</span><span>' + pct + '%</span>';
     fill.style.width = pct + '%';
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(done)));
@@ -158,18 +178,23 @@
 
   checklist.forEach(function (text, idx) {
     var row = document.createElement('label');
-    row.style.cssText =
-      'display:flex;align-items:flex-start;gap:10px;padding:9px 8px;border-radius:8px;cursor:pointer;transition:background 0.2s ease;';
+    row.className = 'archive-item';
+
     var cb = document.createElement('input');
     cb.type = 'checkbox';
-    cb.style.cssText = 'margin-top:4px;accent-color:#d6a554;flex-shrink:0;';
+    cb.style.cssText = 'margin-top:4px;accent-color:#A94426;flex-shrink:0;';
+
+    var num = document.createElement('span');
+    num.className = 'archive-idx';
+    num.textContent = '0' + (idx + 1);
+
     var sp = document.createElement('span');
-    sp.style.cssText = 'font-size:13.5px;line-height:1.6;color:var(--text);';
+    sp.style.cssText = 'font-size:13.5px;line-height:1.65;color:var(--ink);';
     sp.textContent = text;
 
     function syncRow() {
       cb.checked = done.has(idx);
-      sp.style.color = cb.checked ? 'var(--text-faint)' : 'var(--text)';
+      sp.style.color = cb.checked ? 'var(--ink-faint)' : 'var(--ink)';
       sp.style.textDecoration = cb.checked ? 'line-through' : 'none';
     }
     syncRow();
@@ -182,6 +207,7 @@
     });
 
     row.appendChild(cb);
+    row.appendChild(num);
     row.appendChild(sp);
     rightCol.appendChild(row);
   });
@@ -189,7 +215,7 @@
   updateProgress();
 
   var signoff = document.createElement('p');
-  signoff.style.cssText = 'margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-family:var(--serif);font-size:16px;color:var(--light-warm);text-align:center;';
+  signoff.style.cssText = 'margin-top:16px;padding-top:14px;border-top:1px dashed var(--paper-border);font-family:var(--hand);font-size:21px;color:var(--paper-accent);text-align:center;';
   signoff.textContent = '看得见阴影的人，走到哪里都自带暗房。';
   rightCol.appendChild(signoff);
 

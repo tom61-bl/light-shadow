@@ -14,6 +14,9 @@
 </head>
 <body>
 
+<!-- 全站微颗粒胶片与相纸纹理层 -->
+<div class="zine-paper-grain" aria-hidden="true"></div>
+
 <!-- 统一跨刊顶部栏：Visual Atlas 五部曲 -->
 <div class="series-bar" role="navigation" aria-label="Visual Atlas 系列切换">
   <a class="series-hub" href="https://github.com/tom61-bl/visual-atlas">Visual Atlas</a>
@@ -46,6 +49,7 @@
 
 <!-- ============ 封面 · 银盐暗房 ============ -->
 <section id="cover">
+  <div class="bleed-glyph bleed-glyph-cover" aria-hidden="true">03 光</div>
   <div class="cover-grain" aria-hidden="true"></div>
   <div class="cover-light" id="coverLight" aria-hidden="true"></div>
   <div class="cover-cursor" id="coverCursor" aria-hidden="true"></div>
@@ -66,7 +70,8 @@
 </section>
 
 <!-- ============ 01 影子的几何学：本影、半影与平方反比 ============ -->
-<section id="umbra" class="chapter">
+<section id="umbra" class="chapter chapter-paper">
+  <div class="bleed-glyph" aria-hidden="true">01 影</div>
   <div class="section-inner">
     <div class="editorial-split reveal">
       <div>
@@ -74,8 +79,14 @@
         <h2 class="section-title">硬影如刀，柔影如奶油</h2>
         <div class="section-subtitle">Umbra, Penumbra &amp; Inverse-Square Falloff</div>
       </div>
-      <div class="editorial-pullquote">
-        抽掉影子，一栋摩天大楼在视网膜上只剩一张扁纸。决定影子软硬的唯一变量，是发光面积相对于物体的大小。
+      <div>
+        <div class="editorial-pullquote">
+          抽掉影子，一栋摩天大楼在视网膜上只剩一张扁纸。决定影子软硬的唯一变量，是发光面积相对于物体的大小。
+        </div>
+        <div class="zine-marginalia">
+          <svg class="zine-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M4 6 C18 4, 30 12, 42 18 M35 19 L43 18 L39 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>编辑批注：推开下方柔光箱滑块，看真本影如何瞬间蒸发</span>
+        </div>
       </div>
     </div>
     <p class="section-desc reveal" id="what-desc"></p>
@@ -84,7 +95,8 @@
 </section>
 
 <!-- ============ 02 平面造体积：明暗五调与卡拉瓦乔暗箱 ============ -->
-<section id="volume" class="chapter chapter-alt">
+<section id="volume" class="chapter chapter-darkroom">
+  <div class="bleed-glyph" aria-hidden="true">02 调</div>
   <div class="section-inner">
     <div class="monograph-header reveal">
       <div class="chapter-kicker">CHAPTER 02 · CHIAROSCURO &amp; TENEBRISM</div>
@@ -98,6 +110,7 @@
 
 <!-- ============ 03 一盏台灯拯救烂自拍：人像救星实验室 ============ -->
 <section id="selfie-lab" class="chapter chapter-climax">
+  <div class="bleed-glyph" aria-hidden="true">03 光</div>
   <div class="section-inner">
     <div class="climax-banner reveal">
       <div style="max-width:720px;">
@@ -107,13 +120,18 @@
         <div class="section-subtitle">From Flat ID Flash &amp; Horror Under-Light to 45° Cinema Portrait</div>
         <p class="section-desc" id="selfie-desc"></p>
       </div>
+      <div class="zine-marginalia zine-marginalia-dark">
+        <svg class="zine-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M44 6 C28 4, 18 12, 6 18 M13 19 L5 18 L9 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>暗房手记：先点翻车证件照，再一键切到 45° 伦勃朗</span>
+      </div>
     </div>
     <div class="reveal" id="selfie-stage"></div>
   </div>
 </section>
 
 <!-- ============ 04 空间雕塑师：三点布光三维暗房 ============ -->
-<section id="three-point" class="chapter">
+<section id="three-point" class="chapter chapter-paper">
+  <div class="bleed-glyph" aria-hidden="true">04 塑</div>
   <div class="section-inner">
     <div class="editorial-split reveal">
       <div>
@@ -121,14 +139,21 @@
         <h2 class="section-title">主光立骨，辅光透气，轮廓抠像</h2>
         <div class="section-subtitle">Key, Fill &amp; Rim in Real-Time 3D</div>
       </div>
-      <p class="section-desc" id="three-point-desc"></p>
+      <div>
+        <p class="section-desc" id="three-point-desc"></p>
+        <div class="zine-marginalia">
+          <svg class="zine-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M4 6 C18 4, 30 12, 42 18 M35 19 L43 18 L39 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>试着关掉辅光，只留主光与轮廓光，立刻进入黑色电影</span>
+        </div>
+      </div>
     </div>
     <div class="stage reveal" id="three-point-stage"></div>
   </div>
 </section>
 
 <!-- ============ 05 追太阳的人：朝夕色温、逆光与影调 ============ -->
-<section id="natural-light" class="chapter chapter-alt">
+<section id="natural-light" class="chapter chapter-darkroom">
+  <div class="bleed-glyph" aria-hidden="true">05 昼</div>
   <div class="section-inner">
     <div class="monograph-header reveal">
       <div class="chapter-kicker">CHAPTER 05 · SOLAR ARC, BACKLIGHT &amp; TONAL KEY</div>
@@ -140,13 +165,14 @@
   </div>
 </section>
 
-<!-- ============ 06 把暗房带回日常：五幕生活光影与打卡志 ============ -->
-<section id="daily-eye" class="chapter">
+<!-- ============ 06 把暗房带回日常：五幕生活光影与行动档案馆 ============ -->
+<section id="daily-eye" class="chapter chapter-paper">
+  <div class="bleed-glyph" aria-hidden="true">06 录</div>
   <div class="section-inner">
     <div class="monograph-header reveal">
-      <div class="chapter-kicker">CHAPTER 06 · FIELD GUIDE IN DAILY LIFE</div>
+      <div class="chapter-kicker">CHAPTER 06 · ZINE ACTION ARCHIVE</div>
       <h2 class="section-title">关掉客厅吸顶灯，世界立刻多出三层景深</h2>
-      <div class="section-subtitle">Five Everyday Lighting Scenes &amp; Light Hunter Checklist</div>
+      <div class="section-subtitle">Five Everyday Lighting Scenes &amp; Field Action Archive</div>
       <p class="section-desc" id="daily-desc"></p>
     </div>
     <div class="reveal" id="daily-content"></div>

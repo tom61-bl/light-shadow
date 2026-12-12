@@ -2,15 +2,24 @@
    光影志 · Light & Shadow — 银盐暗房视觉系统 (Issue 03)
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&family=Long+Cang&family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
 
 :root {
   --bg: #070606;
-  --bg-alt: #0f0d0b;
+  --bg-darkroom: #111317;
+  --bg-paper: #F5F1E8;
+  --bg-paper-elevated: #ECE6D9;
+  --ink: #161614;
+  --ink-dim: rgba(22, 22, 20, 0.72);
+  --ink-faint: rgba(22, 22, 20, 0.45);
+  --paper-border: rgba(22, 22, 20, 0.14);
+  --paper-accent: #A94426;
+
+  --bg-alt: #111317;
   --bg-card: #15120f;
   --bg-elevated: #1c1814;
-  --border: rgba(229, 185, 110, 0.14);
-  --border-strong: rgba(229, 185, 110, 0.34);
+  --border: rgba(229, 185, 110, 0.16);
+  --border-strong: rgba(229, 185, 110, 0.36);
 
   --light-warm: #f2cf88;
   --tungsten: #fff3d6;
@@ -20,12 +29,15 @@
   --emerald: #74b88a;
 
   --text: #ece5d8;
-  --text-dim: rgba(236, 229, 216, 0.66);
-  --text-faint: rgba(236, 229, 216, 0.38);
+  --text-dim: rgba(236, 229, 216, 0.68);
+  --text-faint: rgba(236, 229, 216, 0.42);
 
-  --serif: 'Noto Serif SC', 'Cormorant Garamond', Georgia, serif;
-  --display: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-  --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* 四级独立出版排版系统 */
+  --serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  --display: 'Syne', 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --hand: 'Caveat', 'Long Cang', cursive;
 
   --series-h: 34px;
   --nav-h: 54px;
@@ -46,10 +58,21 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-weight: 300;
-  line-height: 1.82;
+  font-weight: 400;
+  line-height: 1.75;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* 全站独立出版纸感与银盐颗粒叠加层 */
+.zine-paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
 }
 
 ::selection {
@@ -411,21 +434,219 @@ input:focus-visible {
   50% { transform: translate(-50%, 8px); }
 }
 
-/* ---------- 章节排版韵律：打破九章同构模板 ---------- */
+/* ---------- 章节排版韵律：独立出版暗房 × 档案纸交替对开 ---------- */
 .chapter {
-  padding: 108px 32px 88px;
+  padding: 108px 32px 92px;
   position: relative;
-  border-top: 1px solid rgba(229, 185, 110, 0.07);
+  overflow: hidden;
+  border-top: 1px solid rgba(229, 185, 110, 0.09);
 }
 
+.chapter-darkroom,
 .chapter-alt {
-  background: var(--bg-alt);
+  background: var(--bg-darkroom);
+  color: var(--text);
+}
+
+.chapter-paper {
+  background: var(--bg-paper);
+  color: var(--ink);
+  border-top: 1px solid var(--paper-border);
+}
+
+.chapter-paper .chapter-kicker {
+  color: var(--paper-accent);
+}
+
+.chapter-paper .section-title {
+  color: var(--ink);
+}
+
+.chapter-paper .section-subtitle {
+  color: var(--ink-faint);
+}
+
+.chapter-paper .section-desc {
+  color: var(--ink-dim);
+}
+
+.chapter-paper .section-desc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chapter-paper .editorial-pullquote {
+  color: var(--ink);
+  border-left-color: var(--paper-accent);
+}
+
+.chapter-paper .stage {
+  background: #121316;
+  color: var(--text);
+  border: 1px solid rgba(22, 22, 20, 0.16);
+  box-shadow: 0 26px 54px rgba(22, 22, 20, 0.16);
+}
+
+/* 超大低透明出血背景字与期号 */
+.bleed-glyph {
+  position: absolute;
+  top: -18px;
+  right: -12px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(130px, 22vw, 290px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: currentColor;
+  opacity: 0.048;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.bleed-glyph-cover {
+  color: #f2cf88;
+  opacity: 0.055;
+  top: auto;
+  bottom: -24px;
+  right: -8px;
+}
+
+.chapter .section-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* 手写体编辑边注与细线箭头 */
+.zine-marginalia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-family: var(--hand);
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--paper-accent);
+}
+
+.zine-marginalia-dark {
+  color: var(--light-warm);
+}
+
+.zine-arrow {
+  width: 44px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* 拍立得/印样微倾相框 */
+.specimen-polaroid {
+  background: #fbf8f1;
+  padding: 12px 12px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(22, 22, 20, 0.14);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+  transform: rotate(-1.1deg);
+  margin-bottom: 20px;
+  transition: transform 0.25s ease;
+}
+
+.specimen-polaroid:hover {
+  transform: rotate(0deg);
+}
+
+.specimen-polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.specimen-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  color: var(--ink);
+}
+
+.specimen-caption-hand {
+  font-family: var(--hand);
+  font-size: 20px;
+  color: var(--paper-accent);
+}
+
+.specimen-caption-mono {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.6px;
+}
+
+/* 行动档案馆专属纸感样式 */
+.archive-folio {
+  background: #fbf8f1;
+  color: var(--ink);
+  border: 1px solid var(--paper-border);
+  border-top: 3px solid var(--paper-accent);
+  border-radius: 6px;
+  padding: 24px 22px;
+  box-shadow: 0 18px 36px rgba(22, 22, 20, 0.08);
+}
+
+.archive-folio-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--paper-border);
+}
+
+.archive-code {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: var(--paper-accent);
+  text-transform: uppercase;
+}
+
+.archive-folio .progress-track {
+  background: rgba(22, 22, 20, 0.09);
+}
+
+.archive-folio .progress-fill {
+  background: linear-gradient(90deg, var(--paper-accent), #d6a554);
+}
+
+.archive-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 6px;
+  border-bottom: 1px solid rgba(22, 22, 20, 0.07);
+  cursor: pointer;
+}
+
+.archive-item:last-of-type {
+  border-bottom: none;
+}
+
+.archive-idx {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 4px;
+  flex-shrink: 0;
 }
 
 .chapter-climax {
   background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(214, 165, 84, 0.09), transparent 70%),
-    linear-gradient(180deg, #110e0b 0%, #090807 100%);
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(214, 165, 84, 0.11), transparent 70%),
+    linear-gradient(180deg, #111317 0%, #090a0d 100%);
   border-top: 1px solid rgba(229, 185, 110, 0.22);
   border-bottom: 1px solid rgba(229, 185, 110, 0.22);
 }
@@ -577,19 +798,20 @@ input:focus-visible {
 }
 
 .telemetry-label {
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: 10.5px;
   color: var(--text-faint);
-  letter-spacing: 1px;
+  letter-spacing: 0.9px;
   display: block;
 }
 
 .telemetry-value {
-  font-family: var(--display);
+  font-family: var(--mono);
   font-variant-numeric: lining-nums tabular-nums;
-  font-size: 21px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 500;
   color: var(--light-warm);
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .telemetry-sub {
@@ -1046,5 +1268,11 @@ input[type="range"]::-moz-range-thumb {
   #cover .cover-cursor::after,
   .cover-scroll {
     animation: none;
+  }
+
+  .specimen-polaroid,
+  .specimen-polaroid:hover {
+    transform: none;
+    transition: none;
   }
 }

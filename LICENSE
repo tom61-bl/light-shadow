@@ -1,8 +1,4 @@
-Dual License Notice — Visual Atlas Issue 03 (光影志 · Light & Shadow)
-
-========================================================================
-1. SOURCE CODE LICENSE — MIT License
-========================================================================
+MIT License
 
 Copyright (c) 2025-2026 Visual Atlas Contributors
 
@@ -23,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-========================================================================
-2. EDITORIAL CONTENT & VISUALS — CC BY-SA 4.0
-========================================================================
-
-All original editorial text, educational diagrams, and visual essays in this
-repository are licensed under the Creative Commons Attribution-ShareAlike 4.0
-International License (CC BY-SA 4.0).
-
-To view a copy of this license, visit:
-https://creativecommons.org/licenses/by-sa/4.0/
-
-Third-party vendored library:
-- vendor/three.min.js — Three.js (MIT License, https://threejs.org/)

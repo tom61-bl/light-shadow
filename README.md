@@ -1,9 +1,11 @@
+> **Part of the [Visual Atlas](https://github.com/tom61-bl/visual-atlas) 18-Volume Interactive Visual Aesthetics Flagship** ([Open Portal](https://tom61-bl.github.io/visual-atlas/) · [Issue 00 Manifesto](https://tom61-bl.github.io/visual-atlas/manifesto/))
+
 # 光影志 · Light & Shadow (Visual Atlas · Issue 03)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-打开暗房杂志-d6a554?style=for-the-badge)](https://tom61-bl.github.io/light-shadow/)
-[![Visual Atlas](https://img.shields.io/badge/Series-Visual%20Atlas%2003%2F04-15120f?style=for-the-badge)](https://tom61-bl.github.io/visual-atlas/)
+[![Visual Atlas](https://img.shields.io/badge/Series-Visual%20Atlas%2003%2F18-15120f?style=for-the-badge)](https://github.com/tom61-bl/visual-atlas)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-74b88a?style=for-the-badge)](./LICENSE)
-[![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-9ab8e8?style=for-the-badge)](./LICENSE)
+[![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-9ab8e8?style=for-the-badge)](./LICENSE-CONTENT)
 
 > **你从来没见过物体本身，你见过的全是它弹回来的光。抽掉影子，一栋大楼在视网膜上只剩一张纸。**
 >
